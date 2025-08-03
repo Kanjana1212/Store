@@ -61,7 +61,7 @@
 
     .product-options {
       display: grid;
-      grid-template-columns: repeat(4, 1fr); /* แถวละ 4 */
+      grid-template-columns: repeat(4, 1fr);
       gap: 16px;
       margin-bottom: 24px;
     }
@@ -130,6 +130,26 @@
       .product-options {
         grid-template-columns: 1fr;
       }
+    }
+
+    /* ปุ่มไปหน้าลูกค้า */
+    .goto-customer {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: #0288d1;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transition: background-color 0.2s ease;
+      z-index: 1000;
+    }
+
+    .goto-customer:hover {
+      background-color: #01579b;
     }
   </style>
 </head>
@@ -209,31 +229,33 @@
     <label>ราคาสินค้า (บาท):</label>
     <input type="number" id="price" required readonly>
 
-
     <button type="submit">บันทึกสินค้า</button>
   </form>
+
+  <!-- ปุ่มไปหน้าลูกค้า -->
+  <a href="customer.html" class="goto-customer">ไปหน้าลูกค้า</a>
+
   <script>
-  const prices = {
-    "กระเป๋า": 350,
-    "แก้ว": 120,
-    "หมวก": 150,
-    "ร่ม": 200,
-    "เข็มกลัด": 40,
-    "สมุด": 30,
-    "ปากกา": 15,
-    "เสื้อ": 360
-  };
+    const prices = {
+      "กระเป๋า": 350,
+      "แก้ว": 120,
+      "หมวก": 150,
+      "ร่ม": 200,
+      "เข็มกลัด": 40,
+      "สมุด": 30,
+      "ปากกา": 15,
+      "เสื้อ": 360
+    };
 
-  const productInputs = document.querySelectorAll('input[name="product"]');
-  const priceInput = document.getElementById('price');
+    const productInputs = document.querySelectorAll('input[name="product"]');
+    const priceInput = document.getElementById('price');
 
-  productInputs.forEach(input => {
-    input.addEventListener('change', () => {
-      const selected = input.value;
-      priceInput.value = prices[selected] || '';
+    productInputs.forEach(input => {
+      input.addEventListener('change', () => {
+        const selected = input.value;
+        priceInput.value = prices[selected] || '';
+      });
     });
-  });
-</script>
-
+  </script>
 </body>
 </html>

@@ -74,6 +74,26 @@
     button:hover {
       background-color: #004d40;
     }
+
+    /* ปุ่มลิงก์ไปหน้าแอดมิน */
+    .goto-admin {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background-color: #ff7043;
+      color: white;
+      padding: 12px 20px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 14px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transition: background-color 0.2s ease;
+      z-index: 1000;
+    }
+
+    .goto-admin:hover {
+      background-color: #e64a19;
+    }
   </style>
 </head>
 <body>
@@ -115,5 +135,8 @@
 
     <button type="submit">ส่งคำสั่งซื้อ</button>
   </form>
+
+  <!-- ปุ่มไปหน้าแอดมิน -->
+  <a href="index.html" class="goto-admin">ไปหน้าแอดมิน</a>
 </body>
 </html>
