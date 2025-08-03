@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>ฟอร์มสั่งซื้อของที่ระลึก 30 ปี CS</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Noto Sans Thai', sans-serif;
+      background-color: #e0f7fa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    form {
+      background-color: #ffffff;
+      padding: 32px;
+      border-radius: 16px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+      max-width: 600px;
+      width: 100%;
+    }
+
+    h2 {
+      color: #004d40;
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    label {
+      display: block;
+      margin-top: 16px;
+      font-weight: bold;
+      font-size: 14px;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 10px 12px;
+      margin-top: 6px;
+      border-radius: 8px;
+      border: 1px solid #ccc;
+      font-size: 14px;
+      background-color: #fefefe;
+    }
+
+    textarea {
+      resize: vertical;
+    }
+
+    button {
+      margin-top: 24px;
+      width: 100%;
+      padding: 12px;
+      background-color: #00796b;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #004d40;
+    }
+  </style>
+</head>
+<body>
+  <form>
+    <h2>ฟอร์มสั่งซื้อของที่ระลึก 30 ปี CS</h2>
+
+    <label>ชื่อ - นามสกุล:</label>
+    <input type="text" required>
+
+    <label>ที่อยู่สำหรับจัดส่ง:</label>
+    <textarea rows="3" required></textarea>
+
+    <label>เบอร์โทรศัพท์:</label>
+    <input type="tel" required>
+
+    <label>เลือกรายการสินค้า (ระบุรายละเอียด):</label>
+    <textarea rows="3" placeholder="เช่น เสื้อ Size L สีดำ 1 ตัว, แก้ว 2 ใบ" required></textarea>
+
+    <label>แนบรูปสลิป:</label>
+    <input type="file" required>
+
+    <label>วันที่สั่งซื้อ:</label>
+    <input type="date" required>
+
+    <label>วิธีรับสินค้า:</label>
+    <select required>
+      <option value="">-- กรุณาเลือก --</option>
+      <option>จัดส่งถึงบ้าน</option>
+      <option>รับเองที่คณะ</option>
+    </select>
+
+    <label>ช่องทางชำระเงิน:</label>
+    <select required>
+      <option value="">-- กรุณาเลือก --</option>
+      <option>โอนผ่านธนาคาร</option>
+      <option>พร้อมเพย์</option>
+      <option>เงินสด</option>
+    </select>
+
+    <button type="submit">ส่งคำสั่งซื้อ</button>
+  </form>
+</body>
+</html>

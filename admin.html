@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>เพิ่มสินค้าเข้าคลัง</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Noto Sans Thai', sans-serif;
+      background-color: #e0f7fa;
+      display: flex;
+      justify-content: center;
+      padding: 40px 16px;
+    }
+
+    form {
+      background-color: #ffffff;
+      padding: 32px;
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+      width: 100%;
+      max-width: 800px;
+    }
+
+    h2 {
+      font-size: 24px;
+      margin-bottom: 24px;
+      text-align: center;
+      color: #1a1a1a;
+    }
+
+    label {
+      display: block;
+      margin-bottom: 8px;
+      font-weight: 500;
+      font-size: 14px;
+    }
+
+    input[type="text"],
+    input[type="number"],
+    input[type="file"] {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #ddd;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      font-size: 14px;
+      background-color: #fafafa;
+    }
+
+    input:focus {
+      border-color: #007acc;
+      outline: none;
+      background-color: #fff;
+    }
+
+    .product-options {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr); /* แถวละ 4 */
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+
+    .product-option input {
+      display: none;
+    }
+
+    .product-option label {
+      display: block;
+      text-align: center;
+      border: 2px solid transparent;
+      border-radius: 10px;
+      padding: 10px;
+      cursor: pointer;
+      background-color: #f9f9f9;
+      transition: 0.2s ease;
+      height: 150px;
+    }
+
+    .product-option label:hover {
+      background-color: #eef6ff;
+    }
+
+    .product-option img {
+      max-width: 100%;
+      height: 80px;
+      object-fit: contain;
+      margin-bottom: 8px;
+    }
+
+    .product-option span {
+      font-size: 14px;
+      display: block;
+    }
+
+    .product-option input:checked + label {
+      border-color: #007acc;
+      background-color: #e3f2fd;
+      box-shadow: 0 0 0 2px #007acc40;
+    }
+
+    button {
+      width: 100%;
+      padding: 12px;
+      background-color: #00796b;
+      color: white;
+      border: none;
+      border-radius: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+    }
+
+    button:hover {
+      background-color: #1c5a8a;
+    }
+
+    @media (max-width: 768px) {
+      .product-options {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .product-options {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <form>
+    <h2>เลือกรายการสินค้า Stock</h2>
+
+    <label>เลือกประเภทสินค้า:</label>
+    <div class="product-options">
+      <div class="product-option">
+        <input type="radio" id="bag" name="product" value="กระเป๋า" required>
+        <label for="bag">
+          <img src="กระเป๋า.jpg" alt="กระเป๋า">
+          <span>กระเป๋า</span>
+        </label>
+      </div>
+      <div class="product-option">
+        <input type="radio" id="cup" name="product" value="แก้ว">
+        <label for="cup">
+          <img src="เเก้ว.jpg" alt="แก้ว">
+          <span>แก้ว</span>
+        </label>
+      </div>
+      <div class="product-option">
+        <input type="radio" id="hat" name="product" value="หมวก">
+        <label for="hat">
+          <img src="หมวก.jpg" alt="หมวก">
+          <span>หมวก</span>
+        </label>
+      </div>
+      <div class="product-option">
+        <input type="radio" id="umbrella" name="product" value="ร่ม">
+        <label for="umbrella">
+          <img src="ร่ม.jpg" alt="ร่ม">
+          <span>ร่ม</span>
+        </label>
+      </div>
+      <div class="product-option">
+        <input type="radio" id="pin" name="product" value="เข็มกลัด">
+        <label for="pin">
+          <img src="เข็มกลัด.jpg" alt="เข็มกลัด">
+          <span>เข็มกลัด</span>
+        </label>
+      </div>
+      <div class="product-option">
+        <input type="radio" id="notebook" name="product" value="สมุด">
+        <label for="notebook">
+          <img src="สมุด.jpg" alt="สมุด">
+          <span>สมุด</span>
+        </label>
+      </div>
+      <div class="product-option">
+        <input type="radio" id="pen" name="product" value="ปากกา">
+        <label for="pen">
+          <img src="ปากาก.jpg" alt="ปากกา">
+          <span>ปากกา</span>
+        </label>
+      </div>
+      <div class="product-option">
+        <input type="radio" id="shirt" name="product" value="เสื้อ">
+        <label for="shirt">
+          <img src="เสื้อ.jpg" alt="เสื้อ">
+          <span>เสื้อ</span>
+        </label>
+      </div>
+    </div>
+
+    <label>สีของสินค้า:</label>
+    <input type="text" placeholder="เช่น ดำ, น้ำเงิน, แดง" required>
+
+    <label>ขนาด (ถ้ามี):</label>
+    <input type="text" placeholder="S, M, L, XL หรือใส่ - ถ้าไม่มี">
+
+    <label>จำนวนสินค้า (ชิ้น):</label>
+    <input type="number" min="1" placeholder="กรอกจำนวนสินค้า" required>
+
+    <label>ราคาสินค้า (บาท):</label>
+    <input type="number" id="price" required readonly>
+
+
+    <button type="submit">บันทึกสินค้า</button>
+  </form>
+  <script>
+  const prices = {
+    "กระเป๋า": 350,
+    "แก้ว": 120,
+    "หมวก": 150,
+    "ร่ม": 200,
+    "เข็มกลัด": 40,
+    "สมุด": 30,
+    "ปากกา": 15,
+    "เสื้อ": 360
+  };
+
+  const productInputs = document.querySelectorAll('input[name="product"]');
+  const priceInput = document.getElementById('price');
+
+  productInputs.forEach(input => {
+    input.addEventListener('change', () => {
+      const selected = input.value;
+      priceInput.value = prices[selected] || '';
+    });
+  });
+</script>
+
+</body>
+</html>
